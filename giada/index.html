@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giada, the Font of Hope</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a Capenna cabaret program. One reading column, wide breakouts for card art and tables.
+   Palette: warm rose-gold paper, honeyed amber ink, halo-pink highlight. Type: Fraunces (display), Newsreader (text), Plex Mono (costs, labels). */
+:root {
+  --bg: #F2E9DC;
+  --surface: #FAF2E4;
+  --ink: #241A10;
+  --ink-2: #5A4A38;
+  --rule: #E0CFB3;
+  --accent: #B8791E;
+  --accent-soft: #F2DEB8;
+  --silver: #8A7458;
+  --win: #C94D73;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A130C;
+    --surface: #221A10;
+    --ink: #F1E6D6;
+    --ink-2: #C7B49A;
+    --rule: #3A2E1C;
+    --accent: #E0A23C;
+    --accent-soft: #352614;
+    --silver: #A0937A;
+    --win: #E67C9C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1A130C;
+  --surface: #221A10;
+  --ink: #F1E6D6;
+  --ink-2: #C7B49A;
+  --rule: #3A2E1C;
+  --accent: #E0A23C;
+  --accent-soft: #352614;
+  --silver: #A0937A;
+  --win: #E67C9C;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 68rem; margin-inline: auto; }
+.measure { max-width: 42rem; }
+img { height: auto; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; font-weight: 600; line-height: 1.1; margin: 0; }
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+/* hero */
+.hero { overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-block: 3rem 2.5rem; }
+.hero h1 { font-size: clamp(2.6rem, 7.6vw, 5.2rem); font-weight: 800; letter-spacing: -0.01em; margin: 0.6rem 0 1.2rem; }
+.hero h1 em { display: block; font-style: italic; font-weight: 600; color: var(--accent); font-size: 0.42em; line-height: 1.15; margin-top: 0.3em; }
+.hero .lead { font-size: 1.3rem; line-height: 1.5; color: var(--ink); max-width: 34rem; }
+.fan { position: relative; aspect-ratio: 1.3 / 1; width: 100%; max-width: 30rem; justify-self: center; }
+.fan img { position: absolute; top: 0; width: 48%; border-radius: 4.6% / 3.3%; box-shadow: 0 14px 30px -12px rgba(32, 16, 4, 0.5); }
+.fan img:nth-child(1) { left: 6%; top: 10%; transform: rotate(-6deg); }
+.fan img:nth-child(2) { left: 46%; top: 0; z-index: 2; transform: rotate(5deg); }
+
+nav.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; padding-block: 1rem; border-block: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+nav.toc a { color: var(--ink-2); text-decoration: none; padding-block: 0.25rem; }
+nav.toc a:hover { color: var(--accent); }
+
+section { padding-top: 4rem; scroll-margin-top: 1rem; }
+section > h2 { font-size: clamp(2rem, 4.6vw, 3rem); margin-bottom: 1.4rem; }
+h3 { font-size: 1.5rem; margin: 2.2rem 0 0.8rem; }
+
+/* facts list */
+dl.facts { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0; margin: 2rem 0 0; border-top: 1px solid var(--rule); }
+dl.facts dt, dl.facts dd { padding-block: 0.9rem; border-bottom: 1px solid var(--rule); margin: 0; }
+dl.facts dt { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); padding-top: 1.1rem; }
+dl.facts dd { min-width: 0; }
+
+/* timeline */
+ol.timeline { list-style: none; counter-reset: stage; margin: 2rem 0 0; padding: 0; border-left: 2px solid var(--rule); }
+ol.timeline > li { counter-increment: stage; position: relative; padding: 0 0 2rem 2.2rem; }
+ol.timeline > li::before {
+  content: counter(stage);
+  position: absolute; left: -1.05rem; top: 0;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent); color: var(--accent);
+  font-family: var(--font-mono); font-size: 0.85rem; display: grid; place-items: center;
+}
+ol.timeline h3 { margin: 0 0 0.4rem; font-size: 1.35rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.8rem; }
+ol.timeline p { margin: 0 0 0.5rem; }
+.src { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--silver); }
+.src a { color: var(--silver); }
+
+.aside { background: var(--surface); border: 1px solid var(--rule); padding: 1.2rem 1.4rem; margin-block: 1.6rem; max-width: 42rem; }
+.aside p:last-child { margin-bottom: 0; }
+.aside .label { display: block; margin-bottom: 0.4rem; }
+ul.plain { padding-left: 1.2rem; margin: 0 0 1em; }
+ul.plain li { margin-bottom: 0.7rem; padding-left: 0.2rem; }
+
+/* cards */
+.card-entry { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 2rem; padding-block: 2rem; border-top: 1px solid var(--rule); align-items: start; }
+.card-entry .art { display: flex; gap: 0.8rem; }
+.card-entry img, .gallery img { width: 100%; height: auto; display: block; border-radius: 4.6% / 3.3%; box-shadow: 0 10px 24px -14px rgba(32, 16, 4, 0.5); }
+.card-entry .art img { min-width: 0; flex: 1 1 0; }
+.card-entry h3 { margin: 0.3rem 0 0.5rem; font-size: 1.8rem; }
+.card-entry .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-bottom: 0.9rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-2); }
+.rules { background: var(--surface); border: 1px solid var(--rule); padding: 0.9rem 1.1rem; font-size: 1.02rem; }
+.rules p { margin: 0 0 0.5em; }
+.rules p:last-child { margin-bottom: 0; }
+
+.mana { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; font-family: var(--font-mono); }
+.sym { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; font-style: normal; font-size: 0.8em; line-height: 1; background: #CFC8D2; color: #231C27; }
+.s-w { background: #F2EBC9; color: #3A3320; }
+.s-u { background: #BBD6EE; color: #10283A; }
+.s-b { background: #3A3040; color: #EDE7EE; }
+.s-r { background: #E0704C; color: #2A0D05; }
+.s-g { background: #5BA26F; color: #0D2514; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 1.6rem 1.2rem; margin: 2rem 0; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery figcaption { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.4; color: var(--ink-2); }
+.gallery figcaption b { display: block; color: var(--ink); font-weight: 600; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; }
+
+/* tables */
+.table-scroll { overflow-x: auto; margin: 1.4rem 0; border-top: 1px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); white-space: nowrap; }
+td.num, th.num { font-variant-numeric: tabular-nums; }
+table td:first-child { font-weight: 600; }
+
+/* bars */
+.bars { list-style: none; margin: 1.6rem 0; padding: 0; max-width: 46rem; }
+.bars li { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr) 3.6rem; gap: 0.9rem; align-items: center; padding-block: 0.3rem; }
+.bars .name { font-size: 1rem; }
+.bars .track { height: 0.85rem; background: var(--surface); border: 1px solid var(--rule); }
+.bars .fill { display: block; height: 100%; background: var(--accent); }
+.bars .val { font-family: var(--font-mono); font-size: 0.85rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--ink-2); max-width: 42rem; }
+
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 2rem; }
+  .card-entry { grid-template-columns: minmax(0, 1fr); }
+  .card-entry .art { max-width: 22rem; }
+}
+@media (max-width: 34rem) {
+  body { font-size: 1.05rem; }
+  dl.facts { grid-template-columns: minmax(0, 1fr); }
+  dl.facts dt { border-bottom: 0; padding-bottom: 0; }
+  dl.facts dd { padding-top: 0.2rem; }
+  .bars li { grid-template-columns: minmax(0, 1fr) 3.4rem; }
+  .bars .track { grid-column: 1 / -1; grid-row: 2; }
+  .bars .val { grid-row: 1; grid-column: 2; }
+  ol.timeline > li { padding-left: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <span class="label"><a href="../">MTG character archive</a> &middot; New Capenna &middot; Angel</span>
+    <h1>Giada<em>the Font of Hope</em></h1>
+    <p class="lead">Giada is a teenaged angel who grew up in the orphan halls of New Capenna, not knowing she carried the power to create Halo itself. She sacrificed herself to save her friends, was reborn by the very magic she gave her life for, and came back to help defend the city against the Phyrexian invasion.</p>
+    <p class="label">Compiled 3 December 2026</p>
+  </div>
+  <div class="fan">
+    <img src="img/giada-font-of-hope-fdn-141.jpg" alt="Giada, Font of Hope" width="488" height="680">
+    <img src="img/errant-and-giada-mom-224.jpg" alt="Errant and Giada" width="488" height="680">
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#who">Who she is</a>
+  <a href="#story">Her story</a>
+  <a href="#cards">Cards</a>
+  <a href="#printings">Printings</a>
+  <a href="#commander">As a commander</a>
+  <a href="#open">Open questions</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<section id="who">
+  <h2>Who she is</h2>
+  <div class="measure">
+    <p>According to the <a href="https://mtg.wiki/page/Giada">MTG Wiki</a>, Giada appeared on New Capenna as a teenage girl with dark eyes, wearing clothes a size too large for her frame &mdash; her true origins are unknown, and she may have existed since the city's demons betrayed its angels, since no new angel had been created since the city's founding. She was discovered by Cabaretti talent scouts in the orphan halls of the Mezzio's lower districts and became the family's best-kept secret: a gifted singer with a power never before seen in New Capenna, able to turn even sewage into pure Halo with a touch.</p>
+  </div>
+  <dl class="facts">
+    <dt>Origin</dt>
+    <dd>New Capenna, plane of Capenna &mdash; found as an orphan, true origins unknown.</dd>
+    <dt>Era</dt>
+    <dd>The Mending Era, debuting in Streets of New Capenna (2022).</dd>
+    <dt>Power</dt>
+    <dd>Can create Halo from almost anything &mdash; revealed to be &ldquo;The Font,&rdquo; a wholly new source of the substance.</dd>
+    <dt>Affiliation</dt>
+    <dd>The Cabaretti family, under crime bosses Jetmir and Jinnie Fay.</dd>
+    <dt>Status</dt>
+    <dd>Alive as of March of the Machine (2023) &mdash; left Capenna afterward to help other planes, including Theros.</dd>
+  </dl>
+</section>
+
+<section id="story">
+  <h2>Her story</h2>
+  <div class="measure">
+    <p>Giada's story is fairly recent and compact &mdash; just two sets' worth of appearances, both documented clearly on the MTG Wiki. I'm giving the full account below rather than padding it; there isn't a decades-long arc here the way there is for several other characters in this archive.</p>
+  </div>
+
+  <ol class="timeline">
+    <li>
+      <h3>New Capenna's best-kept secret</h3>
+      <p>As a young star of the Cabaretti's cohort of ingenues and socialites, Giada's gift for turning anything into Halo gave the family an edge the other New Capenna crime families didn't have: unlimited access to the magic substance everyone else had to scrounge for. The Cabaretti kept her carefully hidden to protect their advantage, but their hunger for Halo-fueled excess only grew.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Giada">MTG Wiki: Giada</a> (citing &ldquo;Episode 1: Homecoming&rdquo; and &ldquo;Episode 3: Tests,&rdquo; 2022)</p>
+    </li>
+    <li>
+      <h3>Revealed as the Font</h3>
+      <p>During the Cabaretti Crescendo, agents of the Adversary came after Giada, and Elspeth Tirel rescued her. The two of them, joined by Vivien Reid, fled together to a cathedral in Park Heights &mdash; where it was revealed Giada was &ldquo;The Font,&rdquo; a wholly new wellspring of Halo.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Giada">MTG Wiki: Giada</a> (citing &ldquo;Episode 4: The Font,&rdquo; 2022)</p>
+    </li>
+    <li>
+      <h3>Sacrifice and rebirth</h3>
+      <p>Giada sacrificed herself to save Elspeth and her new friends, dissolving into the magic of Halo itself. In doing so she reinvigorated Elspeth and gifted her the Halo-infused sword Luxior, which Elspeth used to defeat Ob Nixilis. Giada's act also made it possible for New Capenna's other angels &mdash; long banished after the demons' betrayal &mdash; to return to the city.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Giada">MTG Wiki: Giada</a> (citing &ldquo;Episode 5: Hymn of the Angels,&rdquo; 2022)</p>
+    </li>
+    <li>
+      <h3>Watching over Errant</h3>
+      <p>Weeks later, as Atraxa's Phyrexian forces threatened to overwhelm New Capenna, the resistance planned to topple the skyscraper Park Heights onto Atraxa herself. The street artist Errant was entrusted with placing the charges &mdash; not knowing she was being closely watched the whole time by Giada, now fully restored to a corporeal angelic form by Halo. Giada lent extra potency to Errant's halo cartridges, shielded her from harm, and ensured she was rescued by one of Giada's angel sisters rather than falling to her death as the tower collapsed.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Giada">MTG Wiki: Giada</a> (citing &ldquo;March of the Machine &mdash; Episode 9: The Old Sins of New Phyrexia,&rdquo; 2023, and &ldquo;The Legendary Team-Ups of March of the Machine&rdquo;)</p>
+    </li>
+    <li>
+      <h3>Leaving Capenna</h3>
+      <p>After Atraxa's death, Giada left Capenna alongside her fellow angels to help the denizens of other planes &mdash; the wiki records Theros as one world she has since visited, via portals opened by Realmbreaker.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Giada">MTG Wiki: Giada</a></p>
+    </li>
+  </ol>
+
+  <p class="src measure">All five stages come from the single MTG Wiki page on Giada, which itself cites eight separate Daily MTG story episodes; I read the wiki's summary rather than the original episodes, so check exact wording against the source articles before quoting.</p>
+</section>
+
+<section id="cards">
+  <h2>Cards that depict her</h2>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/giada-font-of-hope-fdn-141.jpg" alt="Giada, Font of Hope" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Foundations &middot; 2024</span>
+      <h3>Giada, Font of Hope</h3>
+      <div class="meta"><span class="mana">{1}{W}</span><span>Legendary Creature &mdash; Angel &middot; 2/2 &middot; rare</span></div>
+      <div class="rules">
+        <p>Flying, vigilance</p>
+        <p>Each other Angel you control enters with an additional +1/+1 counter on it for each Angel you already control.</p>
+        <p>{T}: Add {W}. Spend this mana only to cast an Angel spell.</p>
+      </div>
+      <p class="src">Art: Kai Carpenter. Legal in Commander, Legacy, Vintage, Modern, and Standard. Her main solo card, built as an Angel tribal payoff.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/errant-and-giada-mom-224.jpg" alt="Errant and Giada" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">March of the Machine &middot; 2023 &middot; team-up legendary</span>
+      <h3>Errant and Giada</h3>
+      <div class="meta"><span class="mana">{1}{W}{U}</span><span>Legendary Creature &mdash; Human Angel &middot; 2/3 &middot; rare</span></div>
+      <div class="rules">
+        <p>Flash</p>
+        <p>Flying</p>
+        <p>You may look at the top card of your library any time.</p>
+        <p>You may cast spells with flash or flying from the top of your library.</p>
+      </div>
+      <p class="src">Art: Cristi Balanescu. Legal in Commander, Legacy, Vintage, Modern; not legal in Standard. One of March of the Machine's &ldquo;legendary team-up&rdquo; cards, depicting Giada watching over the street artist Errant during the fall of Park Heights &mdash; shown here as a single fused Human Angel card rather than as two partner commanders.</p>
+    </div>
+  </article>
+</section>
+
+<section id="printings">
+  <h2>Printings</h2>
+  <div class="measure">
+    <p>Prices are single current lookups in USD. Giada, Font of Hope (Foundations #141) costs about $0.42 non-foil and $1.06 foil. Errant and Giada (March of the Machine #224) costs about $0.36 non-foil and $0.41 foil. Both remain their only printings so far.</p>
+  </div>
+
+  <div class="gallery">
+    <figure><img src="img/giada-font-of-hope-fdn-141.jpg" alt="Giada, Font of Hope, FDN 141" width="488" height="680"><figcaption><b>FDN &middot; 141</b>Original and only printing. Art by Kai Carpenter</figcaption></figure>
+    <figure><img src="img/errant-and-giada-mom-224.jpg" alt="Errant and Giada, MOM 224" width="488" height="680"><figcaption><b>MOM &middot; 224</b>Original and only printing. Art by Cristi Balanescu</figcaption></figure>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Card</th><th>Set</th><th class="num">No.</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Giada, Font of Hope</td><td>Foundations</td><td class="num">141</td><td>Original and only printing (2024)</td></tr>
+        <tr><td>Errant and Giada</td><td>March of the Machine</td><td class="num">224</td><td>Original and only printing (2023)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="measure">The card-data tool returns one entry per card, not a full printing list, so I cross-checked against Scryfall through the browser (Scryfall blocks direct automated requests). No showcase, foil-only, or promo treatments turned up for either card. An artifact equipment named <em>Luxior, Giada's Gift</em> (Streets of New Capenna) references the sword she gave Elspeth, but doesn't depict Giada herself, so it isn't listed as a card showing her.</p>
+</section>
+
+<section id="commander">
+  <h2>Playing her as a commander</h2>
+  <div class="measure">
+    <p><strong>Giada, Font of Hope can lead a Commander deck on her own</strong> &mdash; she's a plain legendary creature, so no special &ldquo;can be your commander&rdquo; text is needed (that's only required for card types that aren't normally commander-eligible, like planeswalkers). Errant and Giada is also commander-legal by the same rule, though it's built more as a card to run inside a deck than to lead one, and EDHREC doesn't track it as a popular commander choice.</p>
+    <p>On EDHREC, Giada, Font of Hope leads 40,363 decks, almost entirely built around Angel tribal synergy (3,410 decks tag that theme directly), lifegain (2,725), +1/+1 counters (2,234), and flying (2,035). Her single highest-synergy include is Lyra Dawnbringer, who appears in 89.4% of Giada decks &mdash; fittingly, since Lyra is also covered on this site. EDHREC's numbers cover decks of every pod size, not 1v1 specifically.</p>
+  </div>
+  <h3>Most-played cards in Giada, Font of Hope decks</h3>
+  <ul class="bars">
+    <li><span class="name">Lyra Dawnbringer</span><span class="track"><span class="fill" style="width:89.4%"></span></span><span class="val">89.4%</span></li>
+    <li><span class="name">Righteous Valkyrie</span><span class="track"><span class="fill" style="width:84.4%"></span></span><span class="val">84.4%</span></li>
+    <li><span class="name">Swords to Plowshares</span><span class="track"><span class="fill" style="width:83.9%"></span></span><span class="val">83.9%</span></li>
+    <li><span class="name">Youthful Valkyrie</span><span class="track"><span class="fill" style="width:79.3%"></span></span><span class="val">79.3%</span></li>
+    <li><span class="name">Herald of War</span><span class="track"><span class="fill" style="width:77.7%"></span></span><span class="val">77.7%</span></li>
+  </ul>
+  <p class="src">Source: EDHREC data, retrieved through a card-data tool on 3 December 2026.</p>
+</section>
+
+<section id="open">
+  <h2>What could not be confirmed</h2>
+  <ul class="plain measure">
+    <li><strong>Her true nature before &ldquo;The Font.&rdquo;</strong> The wiki is explicit that her origins before being discovered as an orphan are unknown, including whether she was somehow present since the city's founding era. I'm repeating that uncertainty rather than resolving it.</li>
+    <li><strong>Exact wording of the story chapters.</strong> I read the MTG Wiki through a page-reading tool rather than the original Daily MTG story episodes it cites, so check direct quotes against the source articles before relying on exact phrasing.</li>
+    <li><strong>Prices and printings.</strong> Single lookups taken on one day.</li>
+    <li><strong>Scryfall</strong> blocks direct automated requests, so oracle text came from a card-data tool, cross-checked against Scryfall pages loaded in a browser.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="plain measure">
+    <li><a href="https://mtg.wiki/page/Giada">MTG Wiki: Giada</a></li>
+    <li><a href="https://scryfall.com">Scryfall</a> (card text and printing history)</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Fan-made reference page. Magic: The Gathering and its card images are property of Wizards of the Coast.</p>
+  <p>More in this series: <a href="../">all characters</a> &middot; <a href="../dihada/">Dihada, binder of wills</a> &middot; <a href="../edgar-markov/">Edgar Markov, first of the vampires</a> &middot; <a href="../gisa/">Gisa, ghoulcaller of Innistrad</a> &middot; <a href="../sheoldred/">Sheoldred, the Whispering One</a> &middot; <a href="../olivia-voldaren/">Olivia Voldaren, queen of the hungry</a> &middot; <a href="../sorin/">Sorin Markov, the Mortifier</a> &middot; <a href="../avacyn/">Avacyn, protector of Innistrad</a> &middot; <a href="../liliana-vess/">Liliana Vess, necromancer of the Gatewatch</a> &middot; <a href="../halana-and-alena/">Halana &amp; Alena, Kessig rangers</a> &middot; <a href="../linvala/">Linvala, keeper of silence</a> &middot; <a href="../lyra-dawnbringer/">Lyra Dawnbringer, commander of the Order of Dawn</a> &middot; <a href="../shalai/">Shalai, voice of plenty</a></p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.mana');
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var text = el.textContent;
+    var parts = text.match(/\{[^}]+\}/g);
+    if (!parts) continue;
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', 'Mana cost ' + parts.map(function (p) { return p.slice(1, -1); }).join(' '));
+    el.textContent = '';
+    for (var j = 0; j < parts.length; j++) {
+      var k = parts[j].slice(1, -1);
+      var s = document.createElement('i');
+      s.className = 'sym s-' + (/^\d+$/.test(k) ? 'n' : k.toLowerCase());
+      s.textContent = k;
+      s.setAttribute('aria-hidden', 'true');
+      el.appendChild(s);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

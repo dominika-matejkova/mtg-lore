@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shalai, Protector of Llanowar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a forest-shrine ledger. One reading column, wide breakouts for card art and tables.
+   Palette: moss-white paper, Selesnya green-and-gold ink. Type: Fraunces (display), Newsreader (text), Plex Mono (costs, labels). */
+:root {
+  --bg: #EDEFE4;
+  --surface: #F6F7EE;
+  --ink: #161A10;
+  --ink-2: #454C38;
+  --rule: #CFD4BE;
+  --accent: #3C6E3A;
+  --accent-soft: #DCE8D1;
+  --silver: #5B624C;
+  --win: #A8841E;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F130B;
+    --surface: #161C0F;
+    --ink: #E8EBDD;
+    --ink-2: #AFB79E;
+    --rule: #2A3220;
+    --accent: #78B86A;
+    --accent-soft: #1D2A16;
+    --silver: #909A7D;
+    --win: #E0B84A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F130B;
+  --surface: #161C0F;
+  --ink: #E8EBDD;
+  --ink-2: #AFB79E;
+  --rule: #2A3220;
+  --accent: #78B86A;
+  --accent-soft: #1D2A16;
+  --silver: #909A7D;
+  --win: #E0B84A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 68rem; margin-inline: auto; }
+.measure { max-width: 42rem; }
+img { height: auto; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; font-weight: 600; line-height: 1.1; margin: 0; }
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+/* hero */
+.hero { overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-block: 3rem 2.5rem; }
+.hero h1 { font-size: clamp(2.6rem, 7.6vw, 5.2rem); font-weight: 800; letter-spacing: -0.01em; margin: 0.6rem 0 1.2rem; }
+.hero h1 em { display: block; font-style: italic; font-weight: 600; color: var(--accent); font-size: 0.42em; line-height: 1.15; margin-top: 0.3em; }
+.hero .lead { font-size: 1.3rem; line-height: 1.5; color: var(--ink); max-width: 34rem; }
+.fan { position: relative; aspect-ratio: 1.3 / 1; width: 100%; max-width: 34rem; justify-self: center; }
+.fan img { position: absolute; top: 0; width: 42%; border-radius: 4.6% / 3.3%; box-shadow: 0 14px 30px -12px rgba(8, 20, 12, 0.55); }
+.fan img:nth-child(1) { left: 10%; top: 4%; transform: rotate(-6deg); }
+.fan img:nth-child(2) { left: 38%; top: 0; z-index: 2; }
+
+nav.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; padding-block: 1rem; border-block: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+nav.toc a { color: var(--ink-2); text-decoration: none; padding-block: 0.25rem; }
+nav.toc a:hover { color: var(--accent); }
+
+section { padding-top: 4rem; scroll-margin-top: 1rem; }
+section > h2 { font-size: clamp(2rem, 4.6vw, 3rem); margin-bottom: 1.4rem; }
+h3 { font-size: 1.5rem; margin: 2.2rem 0 0.8rem; }
+
+/* facts list */
+dl.facts { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0; margin: 2rem 0 0; border-top: 1px solid var(--rule); }
+dl.facts dt, dl.facts dd { padding-block: 0.9rem; border-bottom: 1px solid var(--rule); margin: 0; }
+dl.facts dt { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); padding-top: 1.1rem; }
+dl.facts dd { min-width: 0; }
+
+/* timeline */
+ol.timeline { list-style: none; counter-reset: stage; margin: 2rem 0 0; padding: 0; border-left: 2px solid var(--rule); }
+ol.timeline > li { counter-increment: stage; position: relative; padding: 0 0 2rem 2.2rem; }
+ol.timeline > li::before {
+  content: counter(stage);
+  position: absolute; left: -1.05rem; top: 0;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent); color: var(--accent);
+  font-family: var(--font-mono); font-size: 0.85rem; display: grid; place-items: center;
+}
+ol.timeline h3 { margin: 0 0 0.4rem; font-size: 1.35rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.8rem; }
+ol.timeline p { margin: 0 0 0.5rem; }
+.src { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--silver); }
+.src a { color: var(--silver); }
+.tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 3px; border: 1px solid currentColor; }
+.tag.shalai { color: var(--accent); }
+.tag.hallar { color: var(--win); }
+
+.aside { background: var(--surface); border: 1px solid var(--rule); padding: 1.2rem 1.4rem; margin-block: 1.6rem; max-width: 42rem; }
+.aside p:last-child { margin-bottom: 0; }
+.aside .label { display: block; margin-bottom: 0.4rem; }
+ul.plain { padding-left: 1.2rem; margin: 0 0 1em; }
+ul.plain li { margin-bottom: 0.7rem; padding-left: 0.2rem; }
+
+/* cards */
+.card-entry { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 2rem; padding-block: 2rem; border-top: 1px solid var(--rule); align-items: start; }
+.card-entry .art { display: flex; gap: 0.8rem; }
+.card-entry img, .gallery img { width: 100%; height: auto; display: block; border-radius: 4.6% / 3.3%; box-shadow: 0 10px 24px -14px rgba(8, 20, 12, 0.6); }
+.card-entry .art img { min-width: 0; flex: 1 1 0; }
+.card-entry h3 { margin: 0.3rem 0 0.5rem; font-size: 1.8rem; }
+.card-entry .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-bottom: 0.9rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-2); }
+.rules { background: var(--surface); border: 1px solid var(--rule); padding: 0.9rem 1.1rem; font-size: 1.02rem; }
+.rules p { margin: 0 0 0.5em; }
+.rules p:last-child { margin-bottom: 0; }
+
+.mana { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; font-family: var(--font-mono); }
+.sym { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; font-style: normal; font-size: 0.8em; line-height: 1; background: #CFC8D2; color: #231C27; }
+.s-w { background: #F2EBC9; color: #3A3320; }
+.s-u { background: #BBD6EE; color: #10283A; }
+.s-b { background: #3A3040; color: #EDE7EE; }
+.s-r { background: #E0704C; color: #2A0D05; }
+.s-g { background: #5BA26F; color: #0D2514; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 1.6rem 1.2rem; margin: 2rem 0; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery figcaption { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.4; color: var(--ink-2); }
+.gallery figcaption b { display: block; color: var(--ink); font-weight: 600; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; }
+
+/* tables */
+.table-scroll { overflow-x: auto; margin: 1.4rem 0; border-top: 1px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); white-space: nowrap; }
+td.num, th.num { font-variant-numeric: tabular-nums; }
+table td:first-child { font-weight: 600; }
+
+/* bars */
+.bars { list-style: none; margin: 1.6rem 0; padding: 0; max-width: 46rem; }
+.bars li { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr) 3.6rem; gap: 0.9rem; align-items: center; padding-block: 0.3rem; }
+.bars .name { font-size: 1rem; }
+.bars .track { height: 0.85rem; background: var(--surface); border: 1px solid var(--rule); }
+.bars .fill { display: block; height: 100%; background: var(--accent); }
+.bars .val { font-family: var(--font-mono); font-size: 0.85rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--ink-2); max-width: 42rem; }
+
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 2rem; }
+  .card-entry { grid-template-columns: minmax(0, 1fr); }
+  .card-entry .art { max-width: 28rem; }
+}
+@media (max-width: 34rem) {
+  body { font-size: 1.05rem; }
+  dl.facts { grid-template-columns: minmax(0, 1fr); }
+  dl.facts dt { border-bottom: 0; padding-bottom: 0; }
+  dl.facts dd { padding-top: 0.2rem; }
+  .bars li { grid-template-columns: minmax(0, 1fr) 3.4rem; }
+  .bars .track { grid-column: 1 / -1; grid-row: 2; }
+  .bars .val { grid-row: 1; grid-column: 2; }
+  ol.timeline > li { padding-left: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <span class="label"><a href="../">MTG character archive</a> &middot; Dominaria &middot; Angel</span>
+    <h1>Shalai<em>protector of Llanowar</em></h1>
+    <p class="lead">Shalai is a Serra Angel who left the usual places her kind are found to bond instead with the elves of Llanowar on Dominaria, fighting beside them through two Phyrexian invasions centuries apart. Two cards depict her: her original solo card, and a team-up card pairing her with the elf Hallar.</p>
+    <p class="label">Compiled 3 December 2026</p>
+  </div>
+  <div class="fan">
+    <img src="img/shalai-voice-of-plenty-dom-35.jpg" alt="Shalai, Voice of Plenty" width="488" height="680">
+    <img src="img/shalai-and-hallar-moc-10.jpg" alt="Shalai and Hallar" width="488" height="680">
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#who">Who she is</a>
+  <a href="#story">Her story</a>
+  <a href="#cards">Cards</a>
+  <a href="#printings">Printings</a>
+  <a href="#commander">As a commander</a>
+  <a href="#open">Open questions</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<section id="who">
+  <h2>Who she is</h2>
+  <div class="measure">
+    <p>The <a href="https://mtg.wiki/page/Shalai">MTG Wiki</a> describes Shalai as a dark-skinned Angel, most likely born on Serra's Realm like other Serra Angels, who became the Protector of Llanowar on Dominaria. The wiki is explicit that this is unusual for her kind: &ldquo;Many Serra Angels stand guard over a particular place or group of people. But few have gone as far afield as Shalai, who forged a deep bond with the elves of Llanowar.&rdquo;</p>
+  </div>
+  <dl class="facts">
+    <dt>Species</dt>
+    <dd>Angel, most likely originating from Serra's Realm.</dd>
+    <dt>Role</dt>
+    <dd>Self-appointed Protector of the Llanowar elves on Dominaria.</dd>
+    <dt>Relationship</dt>
+    <dd>Trusted by the oldest Llanowar elves, who remember her fighting beside them in the original Phyrexian Invasion; distrusted by many younger elves who didn't live through that war.</dd>
+    <dt>Status</dt>
+    <dd>Still active as of the Phyrexian invasion depicted in Dominaria United / March of the Machine (2022&ndash;2023), the most recent story appearance found.</dd>
+  </dl>
+</section>
+
+<section id="story">
+  <h2>Her story</h2>
+  <div class="measure">
+    <p>Like several other minor characters in this archive, Shalai's documented story is thin &mdash; the MTG Wiki gives her one paragraph of history, not a dedicated arc. I'm stating that plainly rather than padding it out: what follows is everything the wiki records.</p>
+  </div>
+
+  <ol class="timeline">
+    <li>
+      <h3>The original Phyrexian Invasion of Dominaria <span class="tag shalai">Shalai</span></h3>
+      <p>Long before her card was printed, Shalai fought alongside the elves of Llanowar during what the wiki calls their darkest hour: the (original, pre-Mending) Phyrexian Invasion of Dominaria. It's this history that earns her the trust of the oldest elves, even though many younger ones &mdash; who never saw her fight &mdash; don't trust an angel who isn't one of their own.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Shalai">MTG Wiki: Shalai</a> (citing the official Magic: The Gathering Tumblr, April 2018)</p>
+    </li>
+    <li>
+      <h3>The New Phyrexian Invasion <span class="tag shalai">Shalai</span> <span class="tag hallar">Hallar</span></h3>
+      <p>Centuries later, when Phyrexians invade Dominaria a second time (the story told across Dominaria United and March of the Machine), Shalai fights alongside Hallar in its defense. The wiki states this plainly as a single sentence with no further elaboration on what the two of them actually did in that fight.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Shalai">MTG Wiki: Shalai</a></p>
+    </li>
+  </ol>
+
+  <p class="src measure">Both timeline entries come from the single MTG Wiki page for Shalai, which is short enough that I've reproduced essentially all of its history section above rather than summarizing a longer source.</p>
+</section>
+
+<section id="cards">
+  <h2>Cards that depict her</h2>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/shalai-voice-of-plenty-dom-35.jpg" alt="Shalai, Voice of Plenty" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Dominaria &middot; 2018</span>
+      <h3>Shalai, Voice of Plenty</h3>
+      <div class="meta"><span class="mana">{3}{W}</span><span>Legendary Creature &mdash; Angel &middot; 3/4 &middot; rare</span></div>
+      <div class="rules">
+        <p>Flying</p>
+        <p>You, planeswalkers you control, and other creatures you control have hexproof.</p>
+        <p>{4}{G}{G}: Put a +1/+1 counter on each creature you control.</p>
+      </div>
+      <p class="src">Art: Victor Adame Minguez. Legal in Commander, Legacy, Vintage, Modern, Pioneer; not legal in Standard or Pauper. Her original and most-played card.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/shalai-and-hallar-moc-10.jpg" alt="Shalai and Hallar" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">March of the Machine Commander &middot; 2023</span>
+      <h3>Shalai and Hallar</h3>
+      <div class="meta"><span class="mana">{1}{R}{G}{W}</span><span>Legendary Creature &mdash; Angel Elf &middot; 3/3 &middot; mythic</span></div>
+      <div class="rules">
+        <p>Flying, vigilance</p>
+        <p>Whenever one or more +1/+1 counters are put on a creature you control, Shalai and Hallar deals that much damage to target opponent.</p>
+      </div>
+      <p class="src">Art: Mila Pesic. Legal in Commander, Legacy, Vintage; not legal in Modern or Standard. A merged card showing her and Hallar fighting as one unit, tied to the second Phyrexian invasion story above. The MTG Wiki has no dedicated page for Hallar &mdash; see &ldquo;What could not be confirmed.&rdquo;</p>
+    </div>
+  </article>
+</section>
+
+<section id="printings">
+  <h2>Printings</h2>
+  <div class="measure">
+    <p>Prices are single current lookups in USD. Shalai, Voice of Plenty has been reprinted often &mdash; her original Dominaria printing (#35) costs about $1.97 non-foil and $5.35 foil; the most recent reprint, in Tarkir: Dragonstorm Commander (#130), costs about $1.37. Other reprints exist (Wilds of Eldraine Commander, The List, two Secret Lair drops), all using the same Victor Adame Minguez art. Shalai and Hallar (March of the Machine Commander #10) costs about $5.94 non-foil and $5.90 foil, and has not been reprinted.</p>
+  </div>
+
+  <div class="gallery">
+    <figure><img src="img/shalai-voice-of-plenty-dom-35.jpg" alt="Shalai, Voice of Plenty, DOM 35" width="488" height="680"><figcaption><b>DOM &middot; 35</b>Original printing (2018). Art by Victor Adame Minguez</figcaption></figure>
+    <figure><img src="img/shalai-and-hallar-moc-10.jpg" alt="Shalai and Hallar, MOC 10" width="488" height="680"><figcaption><b>MOC &middot; 10</b>Original and only printing (2023). Art by Mila Pesic</figcaption></figure>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Card</th><th>Set</th><th class="num">No.</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Shalai, Voice of Plenty</td><td>Dominaria</td><td class="num">35</td><td>Original printing (2018)</td></tr>
+        <tr><td>Shalai, Voice of Plenty</td><td>Tarkir: Dragonstorm Commander</td><td class="num">130</td><td>Reprint (2025) &mdash; most recent found</td></tr>
+        <tr><td>Shalai and Hallar</td><td>March of the Machine Commander</td><td class="num">10</td><td>Original and only printing (2023)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="measure">The card-data tool returns one entry per card, not a full printing list, so I cross-checked against Scryfall through the browser (Scryfall blocks direct automated requests). Scryfall's own print list shows at least three further reprints of Shalai, Voice of Plenty (Wilds of Eldraine Commander, The List, and two Secret Lair drops) not included in the table above &mdash; I picked the original and the most recent for brevity rather than listing all of them.</p>
+</section>
+
+<section id="commander">
+  <h2>Playing her as a commander</h2>
+  <div class="measure">
+    <p><strong>Both cards can lead a Commander deck on their own</strong> &mdash; they're plain legendary creatures, so (unlike some planeswalkers elsewhere in this archive) they're automatically commander-legal with no special &ldquo;can be your commander&rdquo; text required.</p>
+    <p>Shalai, Voice of Plenty leads 1,107 decks on EDHREC, almost entirely built around the <strong>+1/+1 counters</strong> theme (89 of those decks tag it specifically), alongside lifegain, token, and Angel tribal strategies &mdash; unsurprising given her own activated ability puts a counter on every creature she controls. Shalai and Hallar is far more popular as a commander choice: 9,683 decks, overwhelmingly built around +1/+1 counters and the damage-ping payoff her ability creates when counters land. EDHREC's numbers cover decks of every pod size, not 1v1 specifically.</p>
+  </div>
+  <h3>Shalai, Voice of Plenty &mdash; top cards by inclusion rate</h3>
+  <ul class="bars">
+    <li><span class="name">Sol Ring</span><span class="track"><span class="fill" style="width:80.6%"></span></span><span class="val">80.6%</span></li>
+    <li><span class="name">Swords to Plowshares</span><span class="track"><span class="fill" style="width:68.2%"></span></span><span class="val">68.2%</span></li>
+    <li><span class="name">Arcane Signet</span><span class="track"><span class="fill" style="width:58.7%"></span></span><span class="val">58.7%</span></li>
+    <li><span class="name">Path to Exile</span><span class="track"><span class="fill" style="width:55.5%"></span></span><span class="val">55.5%</span></li>
+    <li><span class="name">Cultivate</span><span class="track"><span class="fill" style="width:53.1%"></span></span><span class="val">53.1%</span></li>
+  </ul>
+  <h3>Shalai and Hallar &mdash; top cards by inclusion rate</h3>
+  <ul class="bars">
+    <li><span class="name">Sol Ring</span><span class="track"><span class="fill" style="width:87.1%"></span></span><span class="val">87.1%</span></li>
+    <li><span class="name">Arcane Signet</span><span class="track"><span class="fill" style="width:79.4%"></span></span><span class="val">79.4%</span></li>
+    <li><span class="name">Swords to Plowshares</span><span class="track"><span class="fill" style="width:73.4%"></span></span><span class="val">73.4%</span></li>
+    <li><span class="name">Forgotten Ancient</span><span class="track"><span class="fill" style="width:68.8%"></span></span><span class="val">68.8%</span></li>
+    <li><span class="name">Hardened Scales</span><span class="track"><span class="fill" style="width:65.5%"></span></span><span class="val">65.5%</span></li>
+  </ul>
+  <p class="src">Source: EDHREC data, retrieved through a card-data tool on 3 December 2026.</p>
+</section>
+
+<section id="open">
+  <h2>What could not be confirmed</h2>
+  <ul class="plain measure">
+    <li><strong>Who Hallar is.</strong> The MTG Wiki has no dedicated page for Hallar &mdash; searching for one redirects to an unrelated page (the Echoverse). I could not find a separate character profile for him beyond his appearance alongside Shalai on their shared card, so I've left him undescribed rather than inventing a background.</li>
+    <li><strong>Depth of her story.</strong> Shalai has no dedicated story chapter &mdash; just the one-paragraph history on her wiki page. I did not pad this out; if a fuller account exists, I didn't find it in the MTG Wiki or the sources it cites.</li>
+    <li><strong>Exact wording of her history.</strong> I read the MTG Wiki through a page-reading tool rather than the original Wizards Tumblr post it cites, so check direct quotes against the source before relying on exact phrasing.</li>
+    <li><strong>Full printing list.</strong> Scryfall shows further reprints of Shalai, Voice of Plenty beyond the two listed here; I did not price or catalog every one.</li>
+    <li><strong>Prices.</strong> Single lookups taken on one day.</li>
+    <li><strong>Scryfall</strong> blocks direct automated requests, so oracle text came from a card-data tool, cross-checked against Scryfall pages loaded in a browser.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="plain measure">
+    <li><a href="https://mtg.wiki/page/Shalai">MTG Wiki: Shalai</a></li>
+    <li><a href="https://scryfall.com">Scryfall</a> (card text and printing history)</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Fan-made reference page. Magic: The Gathering and its card images are property of Wizards of the Coast.</p>
+  <p>More in this series: <a href="../">all characters</a> &middot; <a href="../dihada/">Dihada, binder of wills</a> &middot; <a href="../edgar-markov/">Edgar Markov, first of the vampires</a> &middot; <a href="../gisa/">Gisa, ghoulcaller of Innistrad</a> &middot; <a href="../sheoldred/">Sheoldred, the Whispering One</a> &middot; <a href="../olivia-voldaren/">Olivia Voldaren, queen of the hungry</a> &middot; <a href="../sorin/">Sorin Markov, the Mortifier</a> &middot; <a href="../avacyn/">Avacyn, protector of Innistrad</a> &middot; <a href="../liliana-vess/">Liliana Vess, necromancer of the Gatewatch</a> &middot; <a href="../halana-and-alena/">Halana &amp; Alena, Kessig rangers</a> &middot; <a href="../giada/">Giada, font of hope</a> &middot; <a href="../linvala/">Linvala, keeper of silence</a> &middot; <a href="../lyra-dawnbringer/">Lyra Dawnbringer, commander of the Order of Dawn</a></p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.mana');
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var text = el.textContent;
+    var parts = text.match(/\{[^}]+\}/g);
+    if (!parts) continue;
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', 'Mana cost ' + parts.map(function (p) { return p.slice(1, -1); }).join(' '));
+    el.textContent = '';
+    for (var j = 0; j < parts.length; j++) {
+      var k = parts[j].slice(1, -1);
+      var s = document.createElement('i');
+      s.className = 'sym s-' + (/^\d+$/.test(k) ? 'n' : k.toLowerCase());
+      s.textContent = k;
+      s.setAttribute('aria-hidden', 'true');
+      el.appendChild(s);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

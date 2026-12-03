@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linvala</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an angel's field file. One reading column, wide breakouts for card art and tables.
+   Palette: cold Zendikar stone, steel-blue ink, oxblood for Drana. Type: Fraunces (display), Newsreader (text), Plex Mono (costs, labels). */
+:root {
+  --bg: #E6EAEE;
+  --surface: #F3F5F7;
+  --ink: #12161B;
+  --ink-2: #434C54;
+  --rule: #CBD3DA;
+  --accent: #2E5E8C;
+  --accent-soft: #CFE0EE;
+  --silver: #5C6670;
+  --win: #8C2F39;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1216;
+    --surface: #161C22;
+    --ink: #E7ECF1;
+    --ink-2: #AAB4BD;
+    --rule: #263038;
+    --accent: #6FA8DB;
+    --accent-soft: #17293A;
+    --silver: #8C97A1;
+    --win: #E0808A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1216;
+  --surface: #161C22;
+  --ink: #E7ECF1;
+  --ink-2: #AAB4BD;
+  --rule: #263038;
+  --accent: #6FA8DB;
+  --accent-soft: #17293A;
+  --silver: #8C97A1;
+  --win: #E0808A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 68rem; margin-inline: auto; }
+.measure { max-width: 42rem; }
+img { height: auto; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; font-weight: 600; line-height: 1.1; margin: 0; }
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+/* hero */
+.hero { overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-block: 3rem 2.5rem; }
+.hero h1 { font-size: clamp(3.2rem, 9vw, 6.4rem); font-weight: 800; letter-spacing: -0.01em; margin: 0.6rem 0 1.2rem; }
+.hero h1 em { display: block; font-style: italic; font-weight: 600; color: var(--accent); font-size: 0.5em; line-height: 1.15; margin-top: 0.3em; }
+.hero .lead { font-size: 1.3rem; line-height: 1.5; color: var(--ink); max-width: 34rem; }
+.fan { position: relative; aspect-ratio: 1.3 / 1; width: 100%; max-width: 34rem; justify-self: center; }
+.fan img { position: absolute; top: 0; width: 42%; border-radius: 4.6% / 3.3%; box-shadow: 0 14px 30px -12px rgba(8, 20, 12, 0.55); }
+.fan img:nth-child(1) { left: 2%; top: 8%; transform: rotate(-6deg); }
+.fan img:nth-child(2) { left: 28%; top: 0; z-index: 2; }
+.fan img:nth-child(3) { left: 52%; top: 8%; transform: rotate(6deg); }
+
+nav.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; padding-block: 1rem; border-block: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+nav.toc a { color: var(--ink-2); text-decoration: none; padding-block: 0.25rem; }
+nav.toc a:hover { color: var(--accent); }
+
+section { padding-top: 4rem; scroll-margin-top: 1rem; }
+section > h2 { font-size: clamp(2rem, 4.6vw, 3rem); margin-bottom: 1.4rem; }
+h3 { font-size: 1.5rem; margin: 2.2rem 0 0.8rem; }
+
+/* facts list */
+dl.facts { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0; margin: 2rem 0 0; border-top: 1px solid var(--rule); }
+dl.facts dt, dl.facts dd { padding-block: 0.9rem; border-bottom: 1px solid var(--rule); margin: 0; }
+dl.facts dt { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); padding-top: 1.1rem; }
+dl.facts dd { min-width: 0; }
+
+/* timeline */
+ol.timeline { list-style: none; counter-reset: stage; margin: 2rem 0 0; padding: 0; border-left: 2px solid var(--rule); }
+ol.timeline > li { counter-increment: stage; position: relative; padding: 0 0 2rem 2.2rem; }
+ol.timeline > li::before {
+  content: counter(stage);
+  position: absolute; left: -1.05rem; top: 0;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent); color: var(--accent);
+  font-family: var(--font-mono); font-size: 0.85rem; display: grid; place-items: center;
+}
+ol.timeline h3 { margin: 0 0 0.4rem; font-size: 1.35rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.8rem; }
+ol.timeline p { margin: 0 0 0.5rem; }
+.src { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--silver); }
+.src a { color: var(--silver); }
+.tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 3px; border: 1px solid currentColor; }
+.tag.linvala { color: var(--accent); }
+.tag.drana { color: var(--win); }
+ol.timeline blockquote { margin: 0.6rem 0; padding: 0.1rem 0 0.1rem 1rem; border-left: 3px solid var(--accent-soft); color: var(--ink-2); font-style: italic; }
+
+.aside { background: var(--surface); border: 1px solid var(--rule); padding: 1.2rem 1.4rem; margin-block: 1.6rem; max-width: 42rem; }
+.aside p:last-child { margin-bottom: 0; }
+.aside .label { display: block; margin-bottom: 0.4rem; }
+ul.plain { padding-left: 1.2rem; margin: 0 0 1em; }
+ul.plain li { margin-bottom: 0.7rem; padding-left: 0.2rem; }
+
+/* cards */
+.card-entry { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 2rem; padding-block: 2rem; border-top: 1px solid var(--rule); align-items: start; }
+.card-entry.pair { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); }
+.card-entry .art { display: flex; gap: 0.8rem; }
+.card-entry img, .gallery img { width: 100%; height: auto; display: block; border-radius: 4.6% / 3.3%; box-shadow: 0 10px 24px -14px rgba(8, 20, 12, 0.6); }
+.card-entry .art img { min-width: 0; flex: 1 1 0; }
+.card-entry h3 { margin: 0.3rem 0 0.5rem; font-size: 1.8rem; }
+.card-entry .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-bottom: 0.9rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-2); }
+.rules { background: var(--surface); border: 1px solid var(--rule); padding: 0.9rem 1.1rem; font-size: 1.02rem; }
+.rules p { margin: 0 0 0.5em; }
+.rules p:last-child { margin-bottom: 0; }
+.rules .flavor { font-style: italic; color: var(--ink-2); }
+.rules .face { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); display: block; margin-bottom: 0.15rem; }
+.loy { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+
+.mana { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; font-family: var(--font-mono); }
+.sym { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; font-style: normal; font-size: 0.8em; line-height: 1; background: #CFC8D2; color: #231C27; }
+.s-w { background: #F2EBC9; color: #3A3320; }
+.s-u { background: #BBD6EE; color: #10283A; }
+.s-b { background: #3A3040; color: #EDE7EE; }
+.s-r { background: #E0704C; color: #2A0D05; }
+.s-g { background: #5BA26F; color: #0D2514; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 1.6rem 1.2rem; margin: 2rem 0; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery figcaption { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.4; color: var(--ink-2); }
+.gallery figcaption b { display: block; color: var(--ink); font-weight: 600; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; }
+
+/* tables */
+.table-scroll { overflow-x: auto; margin: 1.4rem 0; border-top: 1px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); white-space: nowrap; }
+td.num, th.num { font-variant-numeric: tabular-nums; }
+table td:first-child { font-weight: 600; }
+
+/* bars */
+.bars { list-style: none; margin: 1.6rem 0; padding: 0; max-width: 46rem; }
+.bars li { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr) 3.6rem; gap: 0.9rem; align-items: center; padding-block: 0.3rem; }
+.bars .name { font-size: 1rem; }
+.bars .track { height: 0.85rem; background: var(--surface); border: 1px solid var(--rule); }
+.bars .fill { display: block; height: 100%; background: var(--accent); }
+.bars .val { font-family: var(--font-mono); font-size: 0.85rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--ink-2); max-width: 42rem; }
+
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 2rem; }
+  .card-entry, .card-entry.pair { grid-template-columns: minmax(0, 1fr); }
+  .card-entry .art { max-width: 22rem; }
+  .card-entry.pair .art { max-width: 28rem; }
+}
+@media (max-width: 34rem) {
+  body { font-size: 1.05rem; }
+  dl.facts { grid-template-columns: minmax(0, 1fr); }
+  dl.facts dt { border-bottom: 0; padding-bottom: 0; }
+  dl.facts dd { padding-top: 0.2rem; }
+  .bars li { grid-template-columns: minmax(0, 1fr) 3.4rem; }
+  .bars .track { grid-column: 1 / -1; grid-row: 2; }
+  .bars .val { grid-row: 1; grid-column: 2; }
+  ol.timeline > li { padding-left: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <span class="label"><a href="../">MTG character archive</a> &middot; Zendikar &middot; Angel</span>
+    <h1>Linvala<em>keeper of silence</em></h1>
+    <p class="lead">Linvala is a white-aligned Angel native to Zendikar who refused the halo-blindness most of her kin wear, choosing instead to remember the Eldrazi horror in full. Four cards show her, from the original Eldrazi war in 2010 through her present-day partnership with the vampire Drana.</p>
+    <p class="label">Compiled 3 December 2026</p>
+  </div>
+  <div class="fan">
+    <img src="img/linvala-keeper-of-silence-roe-33.jpg" alt="Linvala, Keeper of Silence, Rise of the Eldrazi" width="488" height="680">
+    <img src="img/linvala-the-preserver-ogw-25.jpg" alt="Linvala, the Preserver, Oath of the Gatewatch" width="488" height="680">
+    <img src="img/drana-and-linvala-mom-222.jpg" alt="Drana and Linvala, March of the Machine" width="488" height="680">
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#who">Who she is</a>
+  <a href="#story">Her story</a>
+  <a href="#cards">Cards</a>
+  <a href="#printings">Printings</a>
+  <a href="#commander">As a commander</a>
+  <a href="#open">Open questions</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<section id="who">
+  <h2>Who she is</h2>
+  <div class="measure">
+    <p>The <a href="https://mtg.wiki/page/Linvala">MTG Wiki</a> identifies Linvala as one white-aligned Angel, born on Zendikar, who has appeared across the plane&rsquo;s whole modern history &mdash; all four cards bearing her name are listed there as depicting this same individual, not separate angels who happen to share a name.</p>
+  </div>
+  <dl class="facts">
+    <dt>Species</dt>
+    <dd>Angel, native to Zendikar.</dd>
+    <dt>Trait</dt>
+    <dd>Left-handed &mdash; a small, repeatedly-drawn detail the wiki calls out on its own.</dd>
+    <dt>What sets her apart</dt>
+    <dd>Most Zendikari angels blinded themselves with a halo to cope with what they witnessed during the Eldrazi devastation. Linvala refused, keeping the memory of the horror intact and wielding silence &mdash; cutting off her enemies&rsquo; sounds while letting her allies be heard.</dd>
+    <dt>Status</dt>
+    <dd>Alive and active as of the Phyrexian Invasion of Zendikar, fighting alongside the vampire bloodchief Drana.</dd>
+  </dl>
+</section>
+
+<section id="story">
+  <h2>Her story</h2>
+  <div class="measure">
+    <p>Linvala fights through two of Zendikar&rsquo;s worst crises back to back: the Eldrazi devastation, then the Phyrexian invasion, picking up an unlikely ally along the way.</p>
+  </div>
+
+  <ol class="timeline">
+    <li>
+      <h3>Fighting the Eldrazi <span class="tag linvala">Linvala</span></h3>
+      <p>As the Eldrazi titans Emrakul, Kozilek, and Ulamog break free on Zendikar, Linvala joins the other surviving angels in the fight. Unlike them, she chooses to keep the terrible memories alive rather than blind herself with a halo, and becomes known for silencing her enemies in battle.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Linvala">MTG Wiki: Linvala</a></p>
+    </li>
+    <li>
+      <h3>The fight against Kozilek <span class="tag linvala">Linvala</span></h3>
+      <p>Linvala survives the initial release of the Eldrazi and joins the battle against the titan Kozilek specifically, as the Gatewatch and Zendikar&rsquo;s defenders push back against the three titans.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Linvala">MTG Wiki: Linvala</a></p>
+    </li>
+    <li>
+      <h3>Rebuilding Sea Gate <span class="tag linvala">Linvala</span></h3>
+      <p>With the Eldrazi defeated, Linvala grows tired of the other angels&rsquo; inaction and flies to Sea Gate to offer her services. She backs Commander Tazri&rsquo;s proposal to rebuild the city, and the word of an angel is enough to sway even the most reluctant expeditionary houses.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Linvala">MTG Wiki: Linvala</a></p>
+    </li>
+    <li>
+      <h3>The Phyrexian Invasion reaches Emeria <span class="tag linvala">Linvala</span></h3>
+      <p>When Zendikar becomes a target of the New Phyrexian Invasion, Tazri has a halo-infused vision and sends a party &mdash; Akiri, Linvala, Kaza, and Orah &mdash; to Emeria. There they witness the return of the compleated planeswalker Nahiri.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Linvala">MTG Wiki: Linvala</a></p>
+    </li>
+    <li>
+      <h3>Breaking Nahiri loose <span class="tag linvala">Linvala</span></h3>
+      <p>Joined by Tazri, the party attacks Nahiri in the heart of Emeria&rsquo;s transformed Skyclave. Nahiri gains the upper hand at first, but the tide turns when the angels of New Capenna arrive in the multiverse and grant angels everywhere access to Halo. Strengthened, the party breaks Nahiri loose from the reformed Hedron network and knocks her down; they escape as the Skyclave collapses with Nahiri still inside.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Linvala">MTG Wiki: Linvala</a></p>
+    </li>
+    <li>
+      <h3>An unlikely partnership <span class="tag linvala">Linvala</span> <span class="tag drana">Drana</span></h3>
+      <p>More by accident than design, the vampire bloodchief Drana and Linvala end up fighting in the same skies during the thick of Zendikar&rsquo;s invasion. They discover that bloodchief magic and angelic power complement each other, letting them do more damage together than apart &mdash; and their mutual dislike slowly turns into respect for each other&rsquo;s skill.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Linvala">MTG Wiki: Linvala</a></p>
+    </li>
+  </ol>
+
+  <p class="src measure">This timeline rests on one primary source, the MTG Wiki&rsquo;s Linvala page, itself citing the original March of the Machine Zendikar story chapter and Daily MTG preview articles for the Oath of the Gatewatch and Zendikar Rising cards. I found no contradicting account elsewhere.</p>
+</section>
+
+<section id="cards">
+  <h2>Cards that depict her</h2>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/linvala-keeper-of-silence-roe-33.jpg" alt="Linvala, Keeper of Silence" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Rise of the Eldrazi &middot; 2010</span>
+      <h3>Linvala, Keeper of Silence</h3>
+      <div class="meta"><span class="mana">{2}{W}{W}</span><span>Legendary Creature &mdash; Angel &middot; 3/4 &middot; mythic</span></div>
+      <div class="rules">
+        <p>Flying</p>
+        <p>Activated abilities of creatures your opponents control can&rsquo;t be activated.</p>
+      </div>
+      <p class="src">Art: Igor Kieryluk. Legal in Commander, Legacy, Vintage, Modern; not legal in Standard. Her original printing, from the Eldrazi war era.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/linvala-the-preserver-ogw-25.jpg" alt="Linvala, the Preserver" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Oath of the Gatewatch &middot; 2016</span>
+      <h3>Linvala, the Preserver</h3>
+      <div class="meta"><span class="mana">{4}{W}{W}</span><span>Legendary Creature &mdash; Angel &middot; 5/5 &middot; mythic</span></div>
+      <div class="rules">
+        <p>Flying</p>
+        <p>When Linvala enters, if an opponent has more life than you, you gain 5 life.</p>
+        <p>When Linvala enters, if an opponent controls more creatures than you, create a 3/3 white Angel creature token with flying.</p>
+      </div>
+      <p class="src">Art: Magali Villeneuve. Legal in Commander, Legacy, Vintage, Modern; not legal in Standard. Printed alongside the Kozilek-era story chapters.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/linvala-shield-of-sea-gate-znr-226.jpg" alt="Linvala, Shield of Sea Gate" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Zendikar Rising &middot; 2020</span>
+      <h3>Linvala, Shield of Sea Gate</h3>
+      <div class="meta"><span class="mana">{1}{W}{U}</span><span>Legendary Creature &mdash; Angel Wizard &middot; 3/3 &middot; rare</span></div>
+      <div class="rules">
+        <p>Flying</p>
+        <p>At the beginning of combat on your turn, if you have a full party, choose target nonland permanent an opponent controls. Until your next turn, it can&rsquo;t attack or block, and its activated abilities can&rsquo;t be activated.</p>
+        <p>Sacrifice Linvala: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.</p>
+      </div>
+      <p class="src">Art: Wayne Reynolds. Legal in Commander, Legacy, Vintage, Modern; not legal in Standard. Depicts her during the rebuilding of Sea Gate.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/drana-and-linvala-mom-222.jpg" alt="Drana and Linvala" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">March of the Machine &middot; 2023 &middot; team-up card</span>
+      <h3>Drana and Linvala</h3>
+      <div class="meta"><span class="mana">{1}{W}{W}{B}</span><span>Legendary Creature &mdash; Vampire Angel &middot; 3/4 &middot; rare</span></div>
+      <div class="rules">
+        <p>Flying, vigilance</p>
+        <p>Activated abilities of creatures your opponents control can&rsquo;t be activated.</p>
+        <p>Drana and Linvala has all activated abilities of all creatures your opponents control. You may spend mana as though it were mana of any color to activate those abilities.</p>
+      </div>
+      <p class="src">Art: Raluca Marinescu. Legal in Commander, Legacy, Vintage, Modern; not legal in Standard. Depicts her partnership with the vampire bloodchief Drana during the Phyrexian invasion.</p>
+    </div>
+  </article>
+</section>
+
+<section id="printings">
+  <h2>Printings</h2>
+  <div class="measure">
+    <p>Prices are single current lookups in USD. Linvala, Keeper of Silence (Jumpstart reprint #119, shown above in its Rise of the Eldrazi printing #33) costs about $21.35. Linvala, the Preserver (Oath of the Gatewatch #25) costs about $0.66 non-foil and $5.01 foil. Linvala, Shield of Sea Gate (Zendikar Rising #226) costs about $0.32 non-foil and foil. Drana and Linvala (March of the Machine #222) costs about $5.74 non-foil and $7.89 foil.</p>
+  </div>
+
+  <div class="gallery">
+    <figure><img src="img/linvala-keeper-of-silence-roe-33.jpg" alt="Linvala, Keeper of Silence, ROE 33" width="488" height="680"><figcaption><b>ROE &middot; 33</b>Original printing (2010). Art by Igor Kieryluk</figcaption></figure>
+    <figure><img src="img/linvala-the-preserver-ogw-25.jpg" alt="Linvala, the Preserver, OGW 25" width="488" height="680"><figcaption><b>OGW &middot; 25</b>Original printing (2016). Art by Magali Villeneuve</figcaption></figure>
+    <figure><img src="img/linvala-shield-of-sea-gate-znr-226.jpg" alt="Linvala, Shield of Sea Gate, ZNR 226" width="488" height="680"><figcaption><b>ZNR &middot; 226</b>Original printing (2020). Art by Wayne Reynolds</figcaption></figure>
+    <figure><img src="img/drana-and-linvala-mom-222.jpg" alt="Drana and Linvala, MOM 222" width="488" height="680"><figcaption><b>MOM &middot; 222</b>Original printing (2023). Art by Raluca Marinescu</figcaption></figure>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Card</th><th>Set</th><th class="num">No.</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Linvala, Keeper of Silence</td><td>Rise of the Eldrazi</td><td class="num">33</td><td>First printing (2010), shown above</td></tr>
+        <tr><td>Linvala, Keeper of Silence</td><td>Jumpstart</td><td class="num">119</td><td>Reprint (2020)</td></tr>
+        <tr><td>Linvala, the Preserver</td><td>Oath of the Gatewatch</td><td class="num">25</td><td>Original printing (2016)</td></tr>
+        <tr><td>Linvala, Shield of Sea Gate</td><td>Zendikar Rising</td><td class="num">226</td><td>Original printing (2020)</td></tr>
+        <tr><td>Drana and Linvala</td><td>March of the Machine</td><td class="num">222</td><td>Original printing (2023)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="measure">The card-data tool returns one entry per card, not a full printing list, so I cross-checked first printings and collector numbers against Scryfall through the browser (Scryfall blocks direct automated requests). Showcase frames, foils, promos, and the Secret Lair Artist Series edition of Keeper of Silence may exist beyond what&rsquo;s listed here.</p>
+</section>
+
+<section id="commander">
+  <h2>Playing her as a commander</h2>
+  <div class="measure">
+    <p>All four cards are plain legendary creatures, so each is automatically Commander-legal on its own &mdash; no planeswalker-style &ldquo;can be your commander&rdquo; text is needed. Drana and Linvala is by far her most popular build, leading 1,934 decks on EDHREC, mostly lifegain (110 decks), stax (56), angels (54), and vampires (47) strategies built around her shared activated-ability lock. Linvala, Shield of Sea Gate leads 287 decks, largely flying and full-party tribal shells. Linvala, Keeper of Silence leads 157 decks, almost entirely stax and hatebears lists that lean on her ability lockdown. Linvala, the Preserver trails at 51 decks, mostly blink and lifegain builds. EDHREC counts decks of every pod size, not 1v1 specifically.</p>
+  </div>
+  <h3>Share of Drana and Linvala decks that play each card</h3>
+  <ul class="bars">
+    <li><span class="name">Swords to Plowshares</span><span class="track"><span class="fill" style="width:61.8%"></span></span><span class="val">61.8%</span></li>
+    <li><span class="name">Bojuka Bog</span><span class="track"><span class="fill" style="width:42%"></span></span><span class="val">42.0%</span></li>
+    <li><span class="name">Kambal, Consul of Allocation</span><span class="track"><span class="fill" style="width:37.4%"></span></span><span class="val">37.4%</span></li>
+    <li><span class="name">Damn</span><span class="track"><span class="fill" style="width:37.2%"></span></span><span class="val">37.2%</span></li>
+    <li><span class="name">Smothering Tithe</span><span class="track"><span class="fill" style="width:35.9%"></span></span><span class="val">35.9%</span></li>
+  </ul>
+  <p class="src">Source: EDHREC data, retrieved through a card-data tool on 3 December 2026.</p>
+</section>
+
+<section id="open">
+  <h2>What could not be confirmed</h2>
+  <ul class="plain measure">
+    <li><strong>Whether every card is strictly the same individual.</strong> The MTG Wiki's own "In-game references" list for Linvala names all four cards as depicting her, and I found nothing splitting them into separate characters &mdash; but this rests on that one wiki page's categorization rather than a direct Wizards story statement naming all four explicitly.</li>
+    <li><strong>Full extent of her relationship with Drana.</strong> The wiki describes their partnership growing from "mutual disdain" into "respect," but gives no further detail on where that stands as of the most recent Zendikar story chapter.</li>
+    <li><strong>Exact wording of the story chapters.</strong> I read the MTG Wiki through a page-reading tool rather than the original Wizards story articles it cites, so check direct quotes against the source stories before relying on exact phrasing.</li>
+    <li><strong>Prices and printings.</strong> Single lookups taken on one day; the printing list above may not be exhaustive.</li>
+    <li><strong>Scryfall</strong> blocks direct automated requests, so oracle and flavor text came from a card-data tool, cross-checked against Scryfall pages loaded in a browser.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="plain measure">
+    <li><a href="https://mtg.wiki/page/Linvala">MTG Wiki: Linvala</a></li>
+    <li><a href="https://scryfall.com">Scryfall</a> (card text, flavor text, and printing history)</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Fan-made reference page. Magic: The Gathering and its card images are property of Wizards of the Coast.</p>
+  <p>More in this series: <a href="../">all characters</a> &middot; <a href="../dihada/">Dihada, binder of wills</a> &middot; <a href="../edgar-markov/">Edgar Markov, first of the vampires</a> &middot; <a href="../gisa/">Gisa, ghoulcaller of Innistrad</a> &middot; <a href="../sheoldred/">Sheoldred, the Whispering One</a> &middot; <a href="../olivia-voldaren/">Olivia Voldaren, queen of the hungry</a> &middot; <a href="../sorin/">Sorin Markov, the Mortifier</a> &middot; <a href="../avacyn/">Avacyn, protector of Innistrad</a> &middot; <a href="../liliana-vess/">Liliana Vess, necromancer of the Gatewatch</a> &middot; <a href="../halana-and-alena/">Halana &amp; Alena, Kessig rangers</a> &middot; <a href="../giada/">Giada, font of hope</a> &middot; <a href="../lyra-dawnbringer/">Lyra Dawnbringer, commander of the Order of Dawn</a> &middot; <a href="../shalai/">Shalai, voice of plenty</a></p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.mana');
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var text = el.textContent;
+    var parts = text.match(/\{[^}]+\}/g);
+    if (!parts) continue;
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', 'Mana cost ' + parts.map(function (p) { return p.slice(1, -1); }).join(' '));
+    el.textContent = '';
+    for (var j = 0; j < parts.length; j++) {
+      var k = parts[j].slice(1, -1);
+      var s = document.createElement('i');
+      s.className = 'sym s-' + (/^\d+$/.test(k) ? 'n' : k.toLowerCase());
+      s.textContent = k;
+      s.setAttribute('aria-hidden', 'true');
+      el.appendChild(s);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
