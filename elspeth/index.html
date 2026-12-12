@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elspeth, Knight-Errant to Archangel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a hero's ledger, Theros marble and gold. One reading column, wide breakouts for card art and tables.
+   Palette: ivory stone, antique-gold ink, Nyx-violet for her death/afterlife/divine arc. Type: Fraunces (display), Newsreader (text), Plex Mono (costs, labels). */
+:root {
+  --bg: #F2EDE0;
+  --surface: #FAF6EC;
+  --ink: #221D12;
+  --ink-2: #5C5440;
+  --rule: #DDD3BA;
+  --accent: #8C6A1E;
+  --accent-soft: #EDE2C4;
+  --silver: #6B6350;
+  --win: #4A2E73;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14110A;
+    --surface: #1C1810;
+    --ink: #EDE6D4;
+    --ink-2: #B9AF95;
+    --rule: #342C1C;
+    --accent: #D4A94A;
+    --accent-soft: #241F12;
+    --silver: #978D73;
+    --win: #A685D1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14110A;
+  --surface: #1C1810;
+  --ink: #EDE6D4;
+  --ink-2: #B9AF95;
+  --rule: #342C1C;
+  --accent: #D4A94A;
+  --accent-soft: #241F12;
+  --silver: #978D73;
+  --win: #A685D1;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 68rem; margin-inline: auto; }
+.measure { max-width: 42rem; }
+img { height: auto; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; font-weight: 600; line-height: 1.1; margin: 0; }
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+/* hero */
+.hero { overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-block: 3rem 2.5rem; }
+.hero h1 { font-size: clamp(2.6rem, 7.6vw, 5.2rem); font-weight: 800; letter-spacing: -0.01em; margin: 0.6rem 0 1.2rem; }
+.hero h1 em { display: block; font-style: italic; font-weight: 600; color: var(--accent); font-size: 0.42em; line-height: 1.15; margin-top: 0.3em; }
+.hero .lead { font-size: 1.3rem; line-height: 1.5; color: var(--ink); max-width: 34rem; }
+.fan { position: relative; aspect-ratio: 1.3 / 1; width: 100%; max-width: 34rem; justify-self: center; }
+.fan img { position: absolute; top: 0; width: 42%; border-radius: 4.6% / 3.3%; box-shadow: 0 14px 30px -12px rgba(20, 14, 4, 0.55); }
+.fan img:nth-child(1) { left: 10%; top: 4%; transform: rotate(-6deg); }
+.fan img:nth-child(2) { left: 38%; top: 0; z-index: 2; }
+
+nav.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; padding-block: 1rem; border-block: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+nav.toc a { color: var(--ink-2); text-decoration: none; padding-block: 0.25rem; }
+nav.toc a:hover { color: var(--accent); }
+
+section { padding-top: 4rem; scroll-margin-top: 1rem; }
+section > h2 { font-size: clamp(2rem, 4.6vw, 3rem); margin-bottom: 1.4rem; }
+h3 { font-size: 1.5rem; margin: 2.2rem 0 0.8rem; }
+
+/* facts list */
+dl.facts { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0; margin: 2rem 0 0; border-top: 1px solid var(--rule); }
+dl.facts dt, dl.facts dd { padding-block: 0.9rem; border-bottom: 1px solid var(--rule); margin: 0; }
+dl.facts dt { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); padding-top: 1.1rem; }
+dl.facts dd { min-width: 0; }
+
+/* timeline */
+ol.timeline { list-style: none; counter-reset: stage; margin: 2rem 0 0; padding: 0; border-left: 2px solid var(--rule); }
+ol.timeline > li { counter-increment: stage; position: relative; padding: 0 0 2rem 2.2rem; }
+ol.timeline > li::before {
+  content: counter(stage);
+  position: absolute; left: -1.05rem; top: 0;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent); color: var(--accent);
+  font-family: var(--font-mono); font-size: 0.85rem; display: grid; place-items: center;
+}
+ol.timeline h3 { margin: 0 0 0.4rem; font-size: 1.35rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.8rem; }
+ol.timeline p { margin: 0 0 0.5rem; }
+.src { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--silver); }
+.src a { color: var(--silver); }
+.tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 3px; border: 1px solid currentColor; }
+.tag.mortal { color: var(--accent); }
+.tag.dead { color: var(--win); }
+.tag.angel { color: var(--win); }
+
+.aside { background: var(--surface); border: 1px solid var(--rule); padding: 1.2rem 1.4rem; margin-block: 1.6rem; max-width: 42rem; }
+.aside p:last-child { margin-bottom: 0; }
+.aside .label { display: block; margin-bottom: 0.4rem; }
+ul.plain { padding-left: 1.2rem; margin: 0 0 1em; }
+ul.plain li { margin-bottom: 0.7rem; padding-left: 0.2rem; }
+
+/* cards */
+.card-entry { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 2rem; padding-block: 2rem; border-top: 1px solid var(--rule); align-items: start; }
+.card-entry .art { display: flex; gap: 0.8rem; }
+.card-entry img, .gallery img { width: 100%; height: auto; display: block; border-radius: 4.6% / 3.3%; box-shadow: 0 10px 24px -14px rgba(20, 14, 4, 0.6); }
+.card-entry .art img { min-width: 0; flex: 1 1 0; }
+.card-entry h3 { margin: 0.3rem 0 0.5rem; font-size: 1.8rem; }
+.card-entry .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-bottom: 0.9rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-2); }
+.rules { background: var(--surface); border: 1px solid var(--rule); padding: 0.9rem 1.1rem; font-size: 1.02rem; }
+.rules p { margin: 0 0 0.5em; }
+.rules p:last-child { margin-bottom: 0; }
+
+.mana { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; font-family: var(--font-mono); }
+.sym { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; font-style: normal; font-size: 0.8em; line-height: 1; background: #CFC8D2; color: #231C27; }
+.s-w { background: #F2EBC9; color: #3A3320; }
+.s-u { background: #BBD6EE; color: #10283A; }
+.s-b { background: #3A3040; color: #EDE7EE; }
+.s-r { background: #E0704C; color: #2A0D05; }
+.s-g { background: #5BA26F; color: #0D2514; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 1.6rem 1.2rem; margin: 2rem 0; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery figcaption { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.4; color: var(--ink-2); }
+.gallery figcaption b { display: block; color: var(--ink); font-weight: 600; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; }
+
+/* tables */
+.table-scroll { overflow-x: auto; margin: 1.4rem 0; border-top: 1px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); white-space: nowrap; }
+td.num, th.num { font-variant-numeric: tabular-nums; }
+table td:first-child { font-weight: 600; }
+
+footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--ink-2); max-width: 42rem; }
+
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 2rem; }
+  .card-entry { grid-template-columns: minmax(0, 1fr); }
+  .card-entry .art { max-width: 28rem; }
+}
+@media (max-width: 34rem) {
+  body { font-size: 1.05rem; }
+  dl.facts { grid-template-columns: minmax(0, 1fr); }
+  dl.facts dt { border-bottom: 0; padding-bottom: 0; }
+  dl.facts dd { padding-top: 0.2rem; }
+  ol.timeline > li { padding-left: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <span class="label"><a href="../">MTG character archive</a> &middot; Capenna, Alara, Theros, New Phyrexia, Tarkir &middot; Human &rarr; Archangel</span>
+    <h1>Elspeth<em>knight-errant to archangel</em></h1>
+    <p class="lead">Elspeth Tirel is a Phyrexian-camp survivor who became a knight of Bant, a champion of a Theros god, a resident of that plane's Underworld after her own death, and finally &mdash; after sacrificing herself to stop the New Phyrexian Invasion &mdash; an archangel. Nine cards across sixteen years of printings follow nearly the whole arc, including her death and her return.</p>
+    <p class="label">Compiled 12 December 2026</p>
+  </div>
+  <div class="fan">
+    <img src="img/elspeth-knight-errant-ala-9.jpg" alt="Elspeth, Knight-Errant" width="488" height="680">
+    <img src="img/archangel-elspeth.jpg" alt="Archangel Elspeth" width="488" height="680">
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#who">Who she is</a>
+  <a href="#story">Her story</a>
+  <a href="#cards">Cards</a>
+  <a href="#printings">Printings</a>
+  <a href="#commander">As a commander</a>
+  <a href="#open">Open questions</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<section id="who">
+  <h2>Who she is</h2>
+  <div class="measure">
+    <p>Per the <a href="https://mtg.wiki/page/Elspeth_Tirel">MTG Wiki</a>, Elspeth Tirel was born on Capenna (home of the modern-day New Capenna), captured and tortured by Phyrexians as a child, and planeswalked away when her spark ignited during an escape attempt. She spent most of her life not knowing where she was born, believing herself without a home plane at all, until the Streets of New Capenna story (2022) finally sent her back there and revealed it. She died once on Theros, spent time in its Underworld, returned to life, and was later remade into an archangel by the planeswalker-turned-spirit Serra during the climax of the Phyrexian invasion of 2023.</p>
+  </div>
+  <dl class="facts">
+    <dt>Species</dt>
+    <dd>Formerly human; an archangel since 2023 (in-story), after being granted that form by Serra.</dd>
+    <dt>Birthplace</dt>
+    <dd>Capenna &mdash; unknown to Elspeth herself for most of her life, confirmed only in the Streets of New Capenna story.</dd>
+    <dt>Classes</dt>
+    <dd>Knight, Soldier, Warrior. Trained as a knight of Bant (on the plane of Alara) after fleeing Capenna as a child.</dd>
+    <dt>Signature weapon</dt>
+    <dd>Godsend, a swordspear forged for her by the god Heliod on Theros from a blade she'd found belonging to the god Purphoros; later replaced in practice by Shadowspear, pulled out of a nightmare, and then Luxior, a Halo-infused blade from New Capenna.</dd>
+    <dt>Status</dt>
+    <dd>Still active as of the Dragonstorms story (2025, Tarkir: Dragonstorm), the most recent story appearance found.</dd>
+  </dl>
+</section>
+
+<section id="story">
+  <h2>Her story</h2>
+  <div class="measure">
+    <p>This is a long arc spanning 2009&ndash;2025 real-world printings. I've condensed the MTG Wiki's much longer account into the stages that line up with her cards; a great deal of detail (Mirrodin, her friendship with Ajani Goldmane, individual battles) is left out for length.</p>
+  </div>
+
+  <ol class="timeline">
+    <li>
+      <h3>Captivity and escape <span class="tag mortal">Human</span></h3>
+      <p>At thirteen, Elspeth and her mother were captured by Phyrexians on Capenna and held prisoner; her mother was killed in front of her. Trying to escape a week later, Elspeth was caught and about to be vivisected when her planeswalker spark ignited, carrying her away to Theros and then, after years of wandering, to the plane of Alara.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Elspeth_Tirel">MTG Wiki: Elspeth Tirel</a>, &ldquo;Childhood&rdquo;</p>
+    </li>
+    <li>
+      <h3>Knight of Bant <span class="tag mortal">Human</span></h3>
+      <p>On Bant (a nation of Alara), Elspeth found the community and peace missing from her childhood, trained as a squire, and was knighted faster than almost anyone else. This is the Elspeth shown on her first card, Elspeth, Knight-Errant &mdash; a career that ended when the Alara-spanning war called the Conflux reached Bant and she unleashed her full power for the first time, horrifying the people she'd sworn to protect.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Elspeth_Tirel">MTG Wiki: Elspeth Tirel</a>, &ldquo;The Alaran Paradise&rdquo;</p>
+    </li>
+    <li>
+      <h3>Mirrodin and the first Phyrexian war <span class="tag mortal">Human</span></h3>
+      <p>Self-exiled from Bant, Elspeth was drawn into the planeswalker Koth's fight against the Phyrexian takeover of Mirrodin, helped cure the golem Karn, and fought on even as the resistance collapsed around her. Gravely wounded, she planeswalked away and landed, by chance, back on Theros &mdash; where she'd first arrived as a child fifteen years earlier.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Elspeth_Tirel">MTG Wiki: Elspeth Tirel</a>, &ldquo;The Quest for Karn&rdquo; &amp; &ldquo;Mirrodin Falls&rdquo;. Elspeth Tirel the card depicts this chapter.</p>
+    </li>
+    <li>
+      <h3>Champion of Heliod <span class="tag mortal">Human</span></h3>
+      <p>On Theros, Elspeth slew the hydra Polukranos and was named champion of Heliod, God of the Sun, who reforged a blade she carried into the swordspear Godsend. Manipulated by the satyr-turned-god Xenagos during a victory celebration, she was made to relive her worst memory and, in her confusion, killed the man she loved, Daxos. This is the arc shown on Elspeth, Sun's Champion.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Elspeth_Tirel">MTG Wiki: Elspeth Tirel</a>, &ldquo;Theros&rdquo; &amp; &ldquo;The Great Revel&rdquo;</p>
+    </li>
+    <li>
+      <h3>Deicide and death <span class="tag mortal">Human</span></h3>
+      <p>Cast out and hunted, Elspeth journeyed into Nyx with her old friend Ajani Goldmane, killed Xenagos to avenge Daxos, and traded her own life to the god of death Erebos to bring Daxos back. Escaping Nyx, she was caught and fatally struck down by Heliod himself before she could get away.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Elspeth_Tirel">MTG Wiki: Elspeth Tirel</a>, &ldquo;Journey into Nyx&rdquo;. This is the arc Elspeth, Undaunted Hero and Elspeth, Sun's Nemesis are drawn from.</p>
+    </li>
+    <li>
+      <h3>The Underworld, and Heliod's downfall <span class="tag dead">Dead</span></h3>
+      <p>Because Elspeth isn't an ordinary mortal, she didn't fade into Theros's gray underworld like most of the dead &mdash; she kept her mind and memory in the realm of Ilysia. There, the nightmare-planeswalker Ashiok fed on her trauma, and in one nightmare Elspeth pulled free a weapon that became real: Shadowspear. She used it, and the Theros pantheon's belief-driven magic, to prove Heliod's own weapon a fake and force Erebos to imprison him in the Underworld forever &mdash; winning, in the bargain, Erebos's permission to return to the living.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Elspeth_Tirel">MTG Wiki: Elspeth Tirel</a>, &ldquo;The Underworld&rdquo; &amp; &ldquo;Beyond death&rdquo;. Elspeth Conquers Death depicts her return from the grave, whichever target it's used on.</p>
+    </li>
+    <li>
+      <h3>Streets of New Capenna <span class="tag mortal">Human</span></h3>
+      <p>Hoping to learn how New Capenna had once defeated the Phyrexians, Elspeth traveled there at Ajani's suggestion &mdash; and, without knowing it at first, arrived at her own birthplace. Working undercover for the Maestros family, she protected the young angel Giada when the Adversary's agents attacked an event they were both staffing; the two fled to a cathedral, where the planeswalker Ob Nixilis attacked and nearly defeated Elspeth. Giada sacrificed herself to re-arm Elspeth with the Halo-infused blade Luxior, letting her strike Nixilis down and force him to planeswalk away.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Elspeth_Tirel">MTG Wiki: Elspeth Tirel</a>, &ldquo;Streets of New Capenna&rdquo;. Elspeth Resplendent is from this arc.</p>
+    </li>
+    <li>
+      <h3>Ascension <span class="tag angel">Archangel</span></h3>
+      <p>Recruited into the Gatewatch's final push against the New Phyrexian Invasion, Elspeth stabbed the Phyrexia-infected Jace Beleren to take the activated Filigree Sylex from him and planeswalked it into the Blind Eternities to keep it from destroying everything. There, the spirit of the long-dead planeswalker Serra appeared to her, showed her visions of the ongoing invasion, and remade her into an archangel &mdash; silver-armored, golden-winged, and immune to Phyrexian corruption &mdash; sending her back to turn the tide of the final battle.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Elspeth_Tirel">MTG Wiki: Elspeth Tirel</a>, &ldquo;Fighting the Phyrexians&rdquo; &amp; &ldquo;Ascension&rdquo;. Archangel Elspeth depicts this transformation directly &mdash; the wiki states plainly that this is the same character, not a separate or disputed identity.</p>
+    </li>
+    <li>
+      <h3>Dragonstorms <span class="tag angel">Archangel</span></h3>
+      <p>In the most recent story found, Elspeth travels to Tarkir, where a child mistakes her winged, glowing form for a dragon (the plane has no concept of angels), and she helps the planeswalker Narset fight off a wave of dragonstorms stirred up by Sarkhan Vol and the imprisoned elder dragon Nicol Bolas.</p>
+      <p class="src"><a href="https://mtg.wiki/page/Elspeth_Tirel">MTG Wiki: Elspeth Tirel</a>, &ldquo;Dragonstorms&rdquo;. Elspeth, Storm Slayer is from this arc.</p>
+    </li>
+  </ol>
+
+  <p class="src measure">All nine stages above come from the single MTG Wiki page for Elspeth Tirel, read through a page-summarizing tool &mdash; check exact quotes against the original before relying on precise wording.</p>
+</section>
+
+<section id="cards">
+  <h2>Cards that depict her</h2>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/elspeth-knight-errant-ala-9.jpg" alt="Elspeth, Knight-Errant" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Shards of Alara &middot; 2008</span>
+      <h3>Elspeth, Knight-Errant</h3>
+      <div class="meta"><span class="mana">{2}{W}{W}</span><span>Planeswalker &mdash; Elspeth &middot; mythic</span></div>
+      <div class="rules">
+        <p>+1: Create a 1/1 white Soldier creature token.</p>
+        <p>+1: Target creature gets +3/+3 and gains flying until end of turn.</p>
+        <p>&minus;8: You get an emblem with &ldquo;Artifacts, creatures, enchantments, and lands you control have indestructible.&rdquo;</p>
+      </div>
+      <p class="src">Art: Volkan Bağa. Her first card and the character's debut in Magic, from her time as a knight of Bant on Alara. No &ldquo;can be your commander&rdquo; text.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/elspeth-tirel-som-6.jpg" alt="Elspeth Tirel" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Scars of Mirrodin &middot; 2010</span>
+      <h3>Elspeth Tirel</h3>
+      <div class="meta"><span class="mana">{3}{W}{W}</span><span>Planeswalker &mdash; Elspeth &middot; mythic</span></div>
+      <div class="rules">
+        <p>+2: You gain 1 life for each creature you control.</p>
+        <p>&minus;2: Create three 1/1 white Soldier creature tokens.</p>
+        <p>&minus;5: Destroy all other permanents except for lands and tokens.</p>
+      </div>
+      <p class="src">Art: Michael Komarck. From her time fighting the Phyrexian conquest of Mirrodin, badly wounded by a Phyrexian Obliterator in the fighting shown here. No &ldquo;can be your commander&rdquo; text.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/elspeth-suns-champion-ths-9.jpg" alt="Elspeth, Sun's Champion" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Theros &middot; 2013</span>
+      <h3>Elspeth, Sun's Champion</h3>
+      <div class="meta"><span class="mana">{4}{W}{W}</span><span>Planeswalker &mdash; Elspeth &middot; mythic</span></div>
+      <div class="rules">
+        <p>+1: Create three 1/1 white Soldier creature tokens.</p>
+        <p>&minus;3: Destroy all creatures with power 4 or greater.</p>
+        <p>&minus;7: You get an emblem with &ldquo;Creatures you control get +2/+2 and have flying.&rdquo;</p>
+      </div>
+      <p class="src">Art: Eric Deschamps. Depicts her as Heliod's champion in Meletis, armed with Godsend. One of her most commonly played cards. No &ldquo;can be your commander&rdquo; text.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/elspeth-undaunted-hero.jpg" alt="Elspeth, Undaunted Hero" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Theros Beyond Death &middot; 2020</span>
+      <h3>Elspeth, Undaunted Hero</h3>
+      <div class="meta"><span class="mana">{2}{W}{W}{W}</span><span>Legendary Planeswalker &mdash; Elspeth &middot; mythic</span></div>
+      <div class="rules">
+        <p>+2: Put a +1/+1 counter on each of up to two target creatures.</p>
+        <p>&minus;2: Search your library and/or graveyard for a card named Sunlit Hoplite and put it onto the battlefield. If you search your library this way, shuffle.</p>
+        <p>&minus;8: Until end of turn, creatures you control gain flying and get +X/+X, where X is your devotion to white.</p>
+      </div>
+      <p class="src">Art: Steven Belledin. From just before her death &mdash; deicide against Xenagos, and the deal that doomed her. No &ldquo;can be your commander&rdquo; text.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/elspeth-suns-nemesis.jpg" alt="Elspeth, Sun's Nemesis" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Theros Beyond Death &middot; 2020</span>
+      <h3>Elspeth, Sun's Nemesis</h3>
+      <div class="meta"><span class="mana">{2}{W}{W}</span><span>Legendary Planeswalker &mdash; Elspeth &middot; mythic</span></div>
+      <div class="rules">
+        <p>&minus;1: Up to two target creatures you control each get +2/+1 until end of turn.</p>
+        <p>&minus;2: Create two 1/1 white Human Soldier creature tokens.</p>
+        <p>&minus;3: You gain 5 life.</p>
+        <p>Escape&mdash;{4}{W}{W}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)</p>
+      </div>
+      <p class="src">Art: Livia Prima. Depicts her standing against Heliod, the god who would go on to kill her &mdash; the Escape mechanic fittingly lets this card return from a graveyard, like she does. No &ldquo;can be your commander&rdquo; text.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/elspeth-conquers-death.jpg" alt="Elspeth Conquers Death" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Theros Beyond Death &middot; 2020</span>
+      <h3>Elspeth Conquers Death</h3>
+      <div class="meta"><span class="mana">{3}{W}{W}</span><span>Enchantment &mdash; Saga &middot; rare</span></div>
+      <div class="rules">
+        <p>I &mdash; Exile target permanent an opponent controls with mana value 3 or greater.</p>
+        <p>II &mdash; Noncreature spells your opponents cast cost {2} more to cast until your next turn.</p>
+        <p>III &mdash; Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter or a loyalty counter on it.</p>
+      </div>
+      <p class="src">Art: Ryan Yee. A Saga, not a creature or planeswalker card &mdash; its stained-glass art shows Elspeth's own return from death, and its final chapter lets you bring any creature or planeswalker back the same way.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/elspeth-resplendent.jpg" alt="Elspeth Resplendent" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Streets of New Capenna &middot; 2022</span>
+      <h3>Elspeth Resplendent</h3>
+      <div class="meta"><span class="mana">{3}{W}{W}</span><span>Legendary Planeswalker &mdash; Elspeth &middot; mythic</span></div>
+      <div class="rules">
+        <p>+1: Choose up to one target creature. Put a +1/+1 counter and a counter from among flying, first strike, lifelink, or vigilance on it.</p>
+        <p>&minus;3: Look at the top seven cards of your library. You may put a permanent card with mana value 3 or less from among them onto the battlefield with a shield counter on it. Put the rest on the bottom of your library in a random order.</p>
+        <p>&minus;7: Create five 3/3 white Angel creature tokens with flying.</p>
+      </div>
+      <p class="src">Art: Anna Steinbauer. Depicts her undercover with the New Capenna families, armed with Luxior. No &ldquo;can be your commander&rdquo; text.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/archangel-elspeth.jpg" alt="Archangel Elspeth" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">March of the Machine &middot; 2023</span>
+      <h3>Archangel Elspeth</h3>
+      <div class="meta"><span class="mana">{2}{W}{W}</span><span>Legendary Planeswalker &mdash; Elspeth &middot; mythic &middot; Story Spotlight</span></div>
+      <div class="rules">
+        <p>+1: Create a 1/1 white Soldier creature token with lifelink.</p>
+        <p>&minus;2: Put two +1/+1 counters on target creature. It becomes an Angel in addition to its other types and gains flying.</p>
+        <p>&minus;6: Return all nonland permanent cards with mana value 3 or less from your graveyard to the battlefield.</p>
+      </div>
+      <p class="src">Art: Cynthia Sheppard. Her ascension itself, moments after Serra's gift &mdash; marked by Wizards as a Story Spotlight card. No &ldquo;can be your commander&rdquo; text.</p>
+    </div>
+  </article>
+
+  <article class="card-entry">
+    <div class="art">
+      <img src="img/elspeth-storm-slayer.jpg" alt="Elspeth, Storm Slayer" width="488" height="680">
+    </div>
+    <div>
+      <span class="label">Tarkir: Dragonstorm &middot; 2025</span>
+      <h3>Elspeth, Storm Slayer</h3>
+      <div class="meta"><span class="mana">{3}{W}{W}</span><span>Legendary Planeswalker &mdash; Elspeth &middot; mythic</span></div>
+      <div class="rules">
+        <p>If one or more tokens would be created under your control, twice that many of those tokens are created instead.</p>
+        <p>+1: Create a 1/1 white Soldier creature token.</p>
+        <p>0: Put a +1/+1 counter on each creature you control. Those creatures gain flying until your next turn.</p>
+        <p>&minus;3: Destroy target creature an opponent controls with mana value 3 or greater.</p>
+      </div>
+      <p class="src">Art: Ekaterina Burmak. Her most recent card, from the Dragonstorms arc on Tarkir &mdash; the only one of her cards legal in Standard as of this writing. No &ldquo;can be your commander&rdquo; text.</p>
+    </div>
+  </article>
+</section>
+
+<section id="printings">
+  <h2>Printings</h2>
+  <div class="measure">
+    <p>Prices below are single current lookups in USD, for the printing pictured on this page. Elspeth, Knight-Errant and Elspeth, Sun's Champion are both heavily reprinted (Masters sets, Commander products, and more) &mdash; I'm pricing their true original printings, not the reprint the card-data tool sometimes defaults to for older, popular cards (see &ldquo;What could not be confirmed&rdquo;). Elspeth, Storm Slayer is the priciest by far at about $58.63, reflecting both its newness and its Standard legality; everything from the Theros Beyond Death block sits well under $1.</p>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Card</th><th>Set</th><th class="num">No.</th><th class="num">USD</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Elspeth, Knight-Errant</td><td>Shards of Alara</td><td class="num">9</td><td class="num">$8.73</td><td>Original printing (2008); heavily reprinted since, including Modern Masters</td></tr>
+        <tr><td>Elspeth Tirel</td><td>Scars of Mirrodin</td><td class="num">6</td><td class="num">$4.65</td><td>Original and still most common printing (2010)</td></tr>
+        <tr><td>Elspeth, Sun's Champion</td><td>Theros</td><td class="num">9</td><td class="num">$2.60</td><td>Original printing (2013); reprinted several times since, including Reality Fracture Commander</td></tr>
+        <tr><td>Elspeth, Undaunted Hero</td><td>Theros Beyond Death</td><td class="num">270</td><td class="num">$0.49</td><td>Original and only printing (2020)</td></tr>
+        <tr><td>Elspeth, Sun's Nemesis</td><td>Theros Beyond Death</td><td class="num">14</td><td class="num">$0.80</td><td>Original and only printing (2020)</td></tr>
+        <tr><td>Elspeth Conquers Death</td><td>Theros Beyond Death</td><td class="num">13</td><td class="num">$0.56</td><td>Original printing (2020); reprinted since</td></tr>
+        <tr><td>Elspeth Resplendent</td><td>Streets of New Capenna</td><td class="num">11</td><td class="num">$5.36</td><td>Original and only printing (2022)</td></tr>
+        <tr><td>Archangel Elspeth</td><td>March of the Machine</td><td class="num">6</td><td class="num">$4.84</td><td>Original printing (2023); Story Spotlight card</td></tr>
+        <tr><td>Elspeth, Storm Slayer</td><td>Tarkir: Dragonstorm</td><td class="num">11</td><td class="num">$58.63</td><td>Original and only printing (2025); current Standard staple</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="measure">I did not catalog every reprint for the three cards that have them (Knight-Errant, Sun's Champion, Conquers Death) &mdash; Scryfall shows further printings of each that aren't listed above.</p>
+</section>
+
+<section id="commander">
+  <h2>Playing her as a commander</h2>
+  <div class="measure">
+    <p><strong>None of Elspeth's nine cards can lead a Commander deck on their own.</strong> All eight planeswalker printings lack the &ldquo;can be your commander&rdquo; text a planeswalker needs to be commander-legal, and none of her cards start life as a creature (unlike, elsewhere in this archive, Sorin's and Liliana's double-faced cards). Elspeth Conquers Death is an enchantment, not a creature or planeswalker, so it was never eligible either. Querying EDHREC for a commander page for any of these cards returns an error, confirming none of them has one.</p>
+    <p>As support pieces, her planeswalkers are common inclusions in white token, go-wide, and +1/+1-counter decks generally, since every one of them without exception can make Soldier tokens or pump creatures &mdash; but I don't have a reliable per-deck inclusion count to report the way I can for commander-legal cards elsewhere in this archive, since EDHREC's per-card data isn't accessible the same way for cards that aren't commanders.</p>
+  </div>
+</section>
+
+<section id="open">
+  <h2>What could not be confirmed</h2>
+  <ul class="plain measure">
+    <li><strong>The card-data tool defaulted to the wrong printing twice.</strong> For Elspeth, Sun's Champion it defaulted to a 2025 Reality Fracture Commander reprint instead of the 2013 Theros original; for Elspeth, Knight-Errant it defaulted to a 2013 Modern Masters reprint instead of the 2008 Shards of Alara original. Both were caught and corrected by cross-checking Scryfall's full printing history through the browser before writing anything down. This is worth flagging because the tool gives no warning when it does this &mdash; I don't know how many other heavily-reprinted cards on this site might carry the same undetected error.</li>
+    <li><strong>Elspeth's Smite and Elspeth's Nightmare</strong> (both depict combat she's involved in, and Smite is itself a Story Spotlight card showing her fighting Elesh Norn) were deliberately left off the main card list above: neither is a creature or planeswalker card about her the way the nine listed cards are, they're spells she casts or that reference her. Elspeth's Talent and Elspeth's Devotee were excluded outright after viewing their art &mdash; neither depicts Elspeth herself.</li>
+    <li><strong>Full printing history</strong> wasn't cataloged for the three reprinted cards; only the original (priced and pictured) is listed.</li>
+    <li><strong>Prices</strong> are single lookups taken on one day.</li>
+    <li><strong>Lore detail.</strong> The MTG Wiki's account of Elspeth is far longer than the nine-stage summary above; large chunks (her friendship with Ajani Goldmane across multiple planes, the full Mirrodin campaign, her life in Bant before the Conflux) are compressed or left out for length.</li>
+    <li><strong>Scryfall</strong> blocks direct automated requests, so oracle text and prices came from a card-data tool, cross-checked against Scryfall pages loaded in a browser for printing history.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="plain measure">
+    <li><a href="https://mtg.wiki/page/Elspeth_Tirel">MTG Wiki: Elspeth Tirel</a></li>
+    <li><a href="https://scryfall.com">Scryfall</a> (card text, pricing, and printing history)</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Fan-made reference page. Magic: The Gathering and its card images are property of Wizards of the Coast.</p>
+  <p>More in this series: <a href="../dihada/">Dihada</a> &middot; <a href="../edgar-markov/">Edgar Markov</a> &middot; <a href="../gisa/">Gisa</a> &middot; <a href="../sheoldred/">Sheoldred</a> &middot; <a href="../olivia-voldaren/">Olivia Voldaren</a> &middot; <a href="../sorin/">Sorin</a> &middot; <a href="../avacyn/">Avacyn</a> &middot; <a href="../liliana-vess/">Liliana Vess</a> &middot; <a href="../halana-and-alena/">Halana &amp; Alena</a> &middot; <a href="../giada/">Giada</a> &middot; <a href="../linvala/">Linvala</a> &middot; <a href="../lyra-dawnbringer/">Lyra Dawnbringer</a> &middot; <a href="../shalai/">Shalai</a></p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.mana');
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var text = el.textContent;
+    var parts = text.match(/\{[^}]+\}/g);
+    if (!parts) continue;
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', 'Mana cost ' + parts.map(function (p) { return p.slice(1, -1); }).join(' '));
+    el.textContent = '';
+    for (var j = 0; j < parts.length; j++) {
+      var k = parts[j].slice(1, -1);
+      var s = document.createElement('i');
+      s.className = 'sym s-' + (/^\d+$/.test(k) ? 'n' : k.toLowerCase());
+      s.textContent = k;
+      s.setAttribute('aria-hidden', 'true');
+      el.appendChild(s);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
